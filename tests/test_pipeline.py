@@ -105,7 +105,7 @@ class JmaPipelineTest(unittest.TestCase):
         origin = graph.value(event, JPE.originTime)
         self.assertEqual(origin.datatype, XSD.dateTime)
         self.assertEqual(str(origin), "2019-01-01T04:04:28.540000+09:00")
-        self.assertEqual(str(graph.value(event, JPE.detarminatedBy)), "https://www.jma.go.jp/jma/")
+        self.assertEqual(str(graph.value(event, JPE.determinedBy)), "https://www.jma.go.jp/jma/")
         station = URIRef("https://seismic.balog.jp/resource/sta-1670022")
         self.assertEqual(str(graph.value(station, URIRef("http://schema.org/address"))), "北海道石狩市")
         self.assertEqual(str(graph.value(station, URIRef("http://imi.go.jp/ns/core/rdf#都道府県"))), "北海道")

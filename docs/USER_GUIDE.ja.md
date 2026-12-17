@@ -91,8 +91,8 @@ earthquake-rdf-convert fdsn-events events-2025.xml \
 
 `--split-by-entity`を指定すると、混在ファイルの代わりに`*-hypocenters`（震源）、
 `*-stations`（観測点）、`*-observed-waves`（観測波形・強震記録）の3種類へ分割します。
-各観測網で共通して、震源決定機関はURI値の`jpe:detarminatedBy`、決定方法や原本フラグは
-`jpe:determinatedWay`で表します。既知の機関には公式URIを使用し、未知の機関コードにも
+各観測網で共通して、震源決定機関はURI値の`jpe:determinedBy`、決定方法や原本フラグは
+`jpe:determinationMethod`で表します。既知の機関には公式URIを使用し、未知の機関コードにも
 安定したローカルURIを割り当てます。
 
 ### 4.1 気象庁日別暫定震源リスト

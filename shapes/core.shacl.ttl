@@ -13,7 +13,7 @@ jpe:HypocenterShape a sh:NodeShape ;
     sh:property [ sh:path schema:longitude ; sh:minCount 1 ; sh:maxCount 1 ; sh:minInclusive -180 ; sh:maxInclusive 180 ] ;
     sh:property [ sh:path jpe:depth ; sh:maxCount 1 ] ;
     sh:property [ sh:path jpe:magnitude ; sh:maxCount 1 ] ;
-    sh:property [ sh:path jpe:detarminatedBy ; sh:maxCount 1 ; sh:nodeKind sh:IRI ] ;
+    sh:property [ sh:path [ sh:alternativePath ( jpe:determinedBy jpe:detarminatedBy ) ] ; sh:maxCount 1 ; sh:nodeKind sh:IRI ] ;
     sh:property [
         sh:path [ sh:alternativePath ( prov:wasDerivedFrom dcterms:source ) ] ;
         sh:minCount 1 ;

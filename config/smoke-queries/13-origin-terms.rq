@@ -1,0 +1,16 @@
+PREFIX jpe: <https://seismic.balog.jp/ontology/jp-earthquake.ttl#>
+SELECT DISTINCT ?origin ?relation ?value WHERE {
+  VALUES (?predicate ?relation) {
+    (jpe:detarminatedWith jpe:determinedWith)
+    (jpe:determinedWith jpe:determinedWith)
+    (jpe:estimatedWith jpe:estimatedWith)
+    (jpe:detarminatedBy jpe:determinedBy)
+    (jpe:determinedBy jpe:determinedBy)
+    (jpe:determinatedWay jpe:determinationMethod)
+    (jpe:detarminatedWay jpe:determinationMethod)
+    (jpe:determinationMethod jpe:determinationMethod)
+    (jpe:observedStaionNum jpe:observedStationNum)
+    (jpe:observedStationNum jpe:observedStationNum)
+  }
+  ?origin ?predicate ?value .
+}

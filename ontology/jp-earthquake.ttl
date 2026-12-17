@@ -16,9 +16,9 @@
     rdfs:label "地震オントロジー"@ja , "Earthquake Ontology for Seismic Datasets"@en ;
     dcterms:creator [ foaf:homepage <https://seismic.balog.jp/> ; foaf:name "hiroki_u" ] ;
     dcterms:issued "2022-10-16"^^xsd:date ;
-    dcterms:modified "2026-08-19"^^xsd:date ;
+    dcterms:modified "2026-12-17"^^xsd:date ;
     dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
-    owl:versionInfo "2026-08-19" .
+    owl:versionInfo "2026-12-17 ESWC2027" .
 
 # Classes
 jpe:earthquake a owl:Class ;
@@ -108,9 +108,9 @@ jpe:catalog a owl:DatatypeProperty ;
     rdfs:comment "震源情報を提供した地震カタログまたは機関。"@ja ;
     rdfs:domain jpe:hypocenter ; rdfs:range xsd:string .
 
-jpe:determinatedWay a owl:DatatypeProperty ;
+jpe:determinationMethod a owl:DatatypeProperty ;
     rdfs:label "震源決定方法"@ja , "hypocenter determination method"@en ;
-    rdfs:comment "震源の決定方法または決定フラグ。震源を決定した機関はjpe:detarminatedByで表す。"@ja ;
+    rdfs:comment "震源の決定方法または決定フラグ。震源を決定した機関はjpe:determinedByで表す。"@ja ;
     rdfs:domain jpe:hypocenter ; rdfs:range xsd:string .
 
 jpe:hypocenterKinds a owl:DatatypeProperty ;
@@ -193,9 +193,9 @@ jpe:isHypocenterOf a owl:ObjectProperty ;
     rdfs:label "震源とする地震・観測"@ja , "is hypocenter of"@en ;
     rdfs:domain jpe:hypocenter .
 
-jpe:detarminatedBy a owl:ObjectProperty ;
+jpe:determinedBy a owl:ObjectProperty ;
     rdfs:label "震源決定機関"@ja , "hypocenter determined by"@en ;
-    rdfs:comment "震源位置・時刻を決定した機関をURIで示す。決定方法やフラグはjpe:determinatedWayで表す。"@ja ;
+    rdfs:comment "震源位置・時刻を決定した機関をURIで示す。決定方法やフラグはjpe:determinationMethodで表す。"@ja ;
     rdfs:domain jpe:hypocenter ; rdfs:range prov:Agent ;
     rdfs:subPropertyOf prov:wasAttributedTo .
 
@@ -204,11 +204,13 @@ jpe:observedBy a owl:ObjectProperty ;
     rdfs:domain [ a owl:Class ; owl:unionOf ( jpe:observedWave jpe:StrongMotionRecord ) ] ; rdfs:range jpe:observer ;
     rdfs:subPropertyOf sosa:madeBySensor .
 
-jpe:detarminatedWith a owl:ObjectProperty ;
+jpe:determinedWith a owl:ObjectProperty ;
+    rdfs:comment "出典が震源決定への利用を明示した波形を指す。発表段階や観測記録の所属だけから利用を推定しない。"@ja ;
     rdfs:label "震源決定に利用した波形"@ja ;
     rdfs:domain jpe:hypocenter ; rdfs:range jpe:observedWave .
 
 jpe:estimatedWith a owl:ObjectProperty ;
+    rdfs:comment "出典が震源推定への利用を明示した波形を指す。発表段階や観測記録の所属だけから利用を推定しない。"@ja ;
     rdfs:label "震源推定に利用した波形"@ja ;
     rdfs:domain jpe:hypocenter ; rdfs:range jpe:observedWave .
 
@@ -247,7 +249,7 @@ jpe:sourceChecksum a owl:DatatypeProperty ;
 # Deprecated misspellings retained for compatibility with earlier releases
 jpe:detarminatedWay a owl:DatatypeProperty ;
     rdfs:label "震源決定方法（旧綴り）"@ja ;
-    owl:deprecated true ; owl:equivalentProperty jpe:determinatedWay .
+    owl:deprecated true ; owl:equivalentProperty jpe:determinationMethod .
 
 jpe:observedStaionNum a owl:DatatypeProperty ;
     rdfs:label "観測点数（旧綴り）"@ja ;
@@ -260,3 +262,9 @@ jpe:seismicIntensity a owl:DatatypeProperty ;
 jpe:preShock a owl:ObjectProperty ;
     rdfs:label "前震（旧語彙）"@ja ;
     owl:deprecated true ; owl:equivalentProperty jpe:foreShock .
+
+jpe:detarminatedBy a owl:ObjectProperty ; owl:deprecated true ; owl:equivalentProperty jpe:determinedBy .
+
+jpe:detarminatedWith a owl:ObjectProperty ; owl:deprecated true ; owl:equivalentProperty jpe:determinedWith .
+
+jpe:determinatedWay a owl:DatatypeProperty ; owl:deprecated true ; owl:equivalentProperty jpe:determinationMethod .

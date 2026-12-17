@@ -1,14 +1,17 @@
 # Earthquake Ontology and Linked Open Data
 
 [![License: CC BY 4.0](https://img.shields.io/badge/License-CC_BY_4.0-lightgrey.svg)](https://creativecommons.org/licenses/by/4.0/)
-[![Conference](https://img.shields.io/badge/ISWC-2026-blue.svg)](https://iswc2026.semanticweb.org/)
+[![Evaluation package](https://img.shields.io/badge/Zenodo-10.5281%2Fzenodo.25314354-blue)](https://doi.org/10.5281/zenodo.25314354)
 
 [日本語利用ガイド](docs/USER_GUIDE.ja.md) | [English user guide](docs/USER_GUIDE.en.md)
 
 This repository provides the Earthquake Ontology, Earthquake Linked Open Data,
 and command-line tools for acquiring, converting, and auditing earthquake data.
-It accompanies the ISWC 2026 Resource Track submission, “Knowledge Graph
-Construction for Seismic Data: The Earthquake Ontology and Linked Open Data.”
+This branch supports *Earthquake LOD: A Knowledge Graph for Finding and Linking Seismic Observation Records*.
+See the [vocabulary changes and evaluation guide](docs/ESWC2027.md) and
+[Zenodo v1](https://doi.org/10.5281/zenodo.25314354) for the separate experimental module, evaluation scripts and queries.
+
+[語彙の変更と評価手順](docs/ESWC2027.md)に新旧の対応をまとめました。実験用の19語はZenodoで独立して配布しています。
 
 本リポジトリは、地震オントロジー、地震LOD、および外部機関の地震データを取得・RDF変換・
 検査するコマンドラインツールを提供します。
@@ -104,9 +107,9 @@ supplied by QuakeML (`Z` is serialized as `+00:00`).
 All converters support `--split-by-entity`. It replaces a mixed RDF output with
 separate `*-hypocenters`, `*-stations`, and `*-observed-waves` files; the last
 category includes J-SHIS strong-motion records. It can be combined with
-`--split-by-year`. Hypocenters use the URI-valued `jpe:detarminatedBy` property
+`--split-by-year`. Hypocenters use the URI-valued `jpe:determinedBy` property
 for the organization that determined the solution, while
-`jpe:determinatedWay` is reserved for the determination method or source flag.
+`jpe:determinationMethod` is reserved for the determination method or source flag.
 Generated Turtle binds the established `http://schema.org/` vocabulary exactly
 as `schema:`; RDFLib's conflicting default binding is replaced so `schema1:` is
 never emitted.

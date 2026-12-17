@@ -94,8 +94,8 @@ requires `--graph-uri`.
 Use `--split-by-entity` to replace the mixed RDF file with three outputs:
 `*-hypocenters`, `*-stations`, and `*-observed-waves` (including J-SHIS
 strong-motion records). Across networks, the URI-valued
-`jpe:detarminatedBy` identifies the organization that determined a hypocenter;
-`jpe:determinatedWay` is reserved for the determination method or source flag.
+`jpe:determinedBy` identifies the organization that determined a hypocenter;
+`jpe:determinationMethod` is reserved for the determination method or source flag.
 Known organizations use official URIs, while unknown agency codes receive
 stable local URIs.
 

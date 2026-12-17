@@ -37,7 +37,10 @@ CHECKS: tuple[tuple[str, re.Pattern[str], str], ...] = (
     ),
     (
         "BARE_SYMBOL",
-        re.compile(r"\bjpe:(?:shindo|magnitudeType|determinatedWay)\s+[A-Za-z]+\s*[;.]") ,
+        re.compile(
+            r"\bjpe:(?:shindo|magnitudeType|determinationMethod|"
+            r"determinatedWay|detarminatedWay)\s+[A-Za-z]+\s*[;.]"
+        ),
         "string-like value is not quoted or represented by an IRI",
     ),
     (

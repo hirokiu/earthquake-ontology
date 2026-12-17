@@ -53,14 +53,14 @@ class RdfBuilder:
                 graph.add((subject, predicate, _decimal(value)))
         for predicate, value in (
             (JPE.magnitudeType, item.magnitude_type), (JPE.catalog, item.catalog),
-            (JPE.determinatedWay, item.determination_method),
+            (JPE.determinationMethod, item.determination_method),
             (JPE.hypocenterKinds, item.record_type), (JPE.shindo, item.maximum_intensity),
             (JPE.withTravelTimeTable, item.travel_time_table),
         ):
             if value is not None:
                 graph.add((subject, predicate, Literal(value)))
         if item.determined_by_uri is not None:
-            graph.add((subject, JPE.detarminatedBy, URIRef(item.determined_by_uri)))
+            graph.add((subject, JPE.determinedBy, URIRef(item.determined_by_uri)))
         if item.observed_station_count is not None:
             graph.add((subject, JPE.observedStationNum, Literal(item.observed_station_count, datatype=XSD.nonNegativeInteger)))
         return subject
