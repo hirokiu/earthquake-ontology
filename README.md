@@ -1,17 +1,19 @@
 # Earthquake Ontology and Linked Open Data
 
 [![License: CC BY 4.0](https://img.shields.io/badge/License-CC_BY_4.0-lightgrey.svg)](https://creativecommons.org/licenses/by/4.0/)
-[![Evaluation package](https://img.shields.io/badge/Zenodo-10.5281%2Fzenodo.25314354-blue)](https://doi.org/10.5281/zenodo.25314354)
+[![Earthquake LOD v2.0](https://img.shields.io/badge/Zenodo-10.5281%2Fzenodo.25324364-blue)](https://doi.org/10.5281/zenodo.25324364)
 
 [日本語利用ガイド](docs/USER_GUIDE.ja.md) | [English user guide](docs/USER_GUIDE.en.md)
 
 This repository provides the Earthquake Ontology, Earthquake Linked Open Data,
 and command-line tools for acquiring, converting, and auditing earthquake data.
 This branch supports *Earthquake LOD: A Knowledge Graph for Finding and Linking Seismic Observation Records*.
-See the [vocabulary changes and evaluation guide](docs/ESWC2027.md) and
-[Zenodo v1](https://doi.org/10.5281/zenodo.25314354) for the separate experimental module, evaluation scripts and queries.
+Start with [Zenodo v2.0](https://doi.org/10.5281/zenodo.25324364) for the ontology, term history, migration query and evaluation package.
+The [ESWC 2027 guide](docs/ESWC2027.md) maps each experiment to its files and identifies the external inputs needed to reproduce it.
+The [original v1 evaluation package](https://doi.org/10.5281/zenodo.25314354) is preserved under `release-candidate/` in v2.0.
 
-[語彙の変更と評価手順](docs/ESWC2027.md)に新旧の対応をまとめました。実験用の19語はZenodoで独立して配布しています。
+[Zenodo v2.0](https://doi.org/10.5281/zenodo.25324364) に基本語彙88語、変更履歴、移行クエリ、v1の評価一式を収録しています。
+実験用の19語は基本語彙と分けています。[論文の各節と評価手順の対応](docs/ESWC2027.md)から、再実行に必要な原資料と対象の版を確認できます。
 
 本リポジトリは、地震オントロジー、地震LOD、および外部機関の地震データを取得・RDF変換・
 検査するコマンドラインツールを提供します。
@@ -75,8 +77,9 @@ tests/                          Automated tests
 
 ## Public resources / 公開リソース
 
-- [SPARQL endpoint](https://seismic.balog.jp/sparql/)
-- [Ontology](https://seismic.balog.jp/ontology/)
+- [Earthquake Ontology](https://seismic.balog.jp/ontology/) · [Turtle v2](https://seismic.balog.jp/ontology/v2/jp-earthquake.ttl)
+- WIDOCO documentation · [English](https://seismic.balog.jp/ontology/v2/docs/index-en.html) · [日本語](https://seismic.balog.jp/ontology/v2/docs/index-ja.html)
+- [SPARQL endpoint](https://seismic.balog.jp/sparql) for live queries. The paper uses archived snapshots.
 - [GitHub releases](https://github.com/hirokiu/earthquake-ontology/releases)
 
 ## Development
@@ -116,6 +119,9 @@ never emitted.
 
 ## License and attribution
 
-The ontology is distributed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
-Provider data remains subject to each provider’s terms. Use of the J-SHIS flat
-file requires its specified citations, including DOI `10.17598/NIED.0032`.
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) covers the Earthquake Ontology and the authors’ original vocabulary extensions, queries, documentation and evaluation code in the [Zenodo package](https://doi.org/10.5281/zenodo.25324364).
+See `LICENSE.md` in the archive for attribution and scope.
+
+Source records and third-party software retain their own terms. Cite the JMA bulletin and the NIED datasets you use. K-NET and KiK-net waveforms ([10.17598/NIED.0004](https://doi.org/10.17598/NIED.0004)) and the strong-motion flat file ([10.17598/NIED.0032](https://doi.org/10.17598/NIED.0032)) are separate resources. Follow each provider’s access, citation and redistribution requirements.
+
+気象庁・防災科研などの原資料には各提供機関の利用条件が適用されます。利用した資料の出典と版を明記してください。
